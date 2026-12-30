@@ -184,8 +184,8 @@
       <section class="relative min-h-[92vh] flex flex-col items-center justify-center text-center px-6 py-16 bg-gradient-to-b from-cream via-ivory to-ivory">
         <div class="border border-gold/30 rounded-t-full rounded-b-3xl p-8 w-full flex flex-col items-center bg-white/50 backdrop-blur-sm shadow-sm">
           <p class="text-[10px] uppercase tracking-[0.28em] text-sage font-medium mb-3">We Are Getting Married</p>
-          <h2 class="font-script text-6xl text-gold-dark leading-tight mb-2">Alfan &amp; Dida</h2>
-          <p class="font-serif text-lg text-stone-600 mb-6">05 • 04 • 2027</p>
+          <h2 class="font-script text-5xl text-gold-dark leading-tight mb-2">Alfan &amp; Dida</h2>
+          <p class="font-serif text-base text-stone-600 mb-6">05 • 04 • 2027</p>
 
           <!-- Foto Utama Arch -->
           <div class="w-48 h-60 rounded-t-full overflow-hidden border-4 border-white shadow-md mb-6 ring-1 ring-gold/30">
@@ -252,7 +252,7 @@
         <div class="mb-6">
           <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-md ring-2 ring-gold/30 mb-4">
             <img
-              src=assets/MII063647.jpg
+              src="assets/MII063647.jpg"
               onerror="this.src='https://placehold.co/300x300/F2ECE1/5E745B?text=Alfan'"
               alt="Mempelai Pria"
               class="w-full h-full object-cover"
@@ -269,7 +269,7 @@
         <div>
           <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-md ring-2 ring-gold/30 mb-4">
             <img
-              src=assets/IMG_7510.webp
+              src="assets/IMG_7510.webp"
               onerror="this.src='https://placehold.co/300x300/F2ECE1/5E745B?text=Dida'"
               alt="Mempelai Wanita"
               class="w-full h-full object-cover"
@@ -352,13 +352,13 @@
         <div class="text-center mb-6">
           <p class="text-xs uppercase tracking-[0.25em] text-sage font-medium mb-1">Our Moments</p>
           <h3 class="font-script text-4xl text-gold-dark mb-2">Galeri &amp; Cerita</h3>
-          <p class="text-xs text-stone-500">Engaged 2026 • Forever 2027</p>
+          <p class="text-xs text-stone-500">First Met 2022 • Engaged 2026 • Forever 2027</p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <button type="button" class="gallery-item overflow-hidden rounded-2xl shadow-sm aspect-[3/4] group">
             <img
-              src=assets/IMG_7498.webp
+              src="assets/IMG_7498.webp"
               onerror="this.src='https://placehold.co/400x530/F2ECE1/5E745B?text=Foto+1'"
               alt="Momen 1"
               class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
@@ -366,7 +366,7 @@
           </button>
           <button type="button" class="gallery-item overflow-hidden rounded-2xl shadow-sm aspect-[3/4] group">
             <img
-              src=assets/IMG_7504.webp
+              src="assets/IMG_7504.webp"
               onerror="this.src='https://placehold.co/400x530/F2ECE1/5E745B?text=Foto+2'"
               alt="Momen 2"
               class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
@@ -374,7 +374,7 @@
           </button>
           <button type="button" class="gallery-item overflow-hidden rounded-2xl shadow-sm aspect-[4/3] col-span-2 group">
             <img
-              src=assets/MII06654.jpg
+              src="assets/MII06654.jpg"
               onerror="this.src='https://placehold.co/800x600/F2ECE1/5E745B?text=Foto+3'"
               alt="Momen 3"
               class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
@@ -501,16 +501,16 @@
 
       <!-- 9. PENUTUP -->
       <footer class="px-6 py-14 text-center bg-sage-dark text-ivory reveal">
-        <p class="text-xs leading-relaxed text-ivory/85 mb-5">
-          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
-        </p>
-        <p class="text-xs uppercase tracking-[0.2em] text-gold-light mb-1">Kami yang berbahagia</p>
-        <h3 class="font-script text-5xl text-white mb-6">Alfan &amp; Dida</h3>
-        <div class="h-px w-12 bg-gold-light/40 mx-auto mb-4"></div>
-        <p class="text-[11px] text-ivory/60">Dibuat dengan cinta • 2027</p>
-      </footer>
-
-    </main>
+    <!-- TOMBOL AUTO-SCROLL MELAYANG -->
+    <button
+      id="btn-autoscroll"
+      type="button"
+      aria-label="Mulai/Jeda Auto Scroll"
+      title="Auto Scroll"
+      class="fixed bottom-20 right-5 z-40 w-12 h-12 rounded-full bg-white text-sage-dark shadow-xl border-2 border-sage/40 flex items-center justify-center hover:bg-cream transition active:scale-95"
+    >
+      <i data-lucide="chevrons-down" class="w-6 h-6"></i>
+    </button>
 
     <!-- TOMBOL MUSIK MELAYANG -->
     <button
@@ -701,6 +701,78 @@
       toggleMusic(true);
       // Trigger reveal untuk elemen di layar awal
       setTimeout(handleReveal, 300);
+      // Mulai auto-scroll lembut setelah animasi buka sampul selesai
+      setTimeout(() => startAutoScroll(), 1200);
+    });
+
+    btnMusic.addEventListener('click', () => toggleMusic());
+
+    // 2b. Fitur Auto-Scroll Lembut
+    const btnAutoScroll = document.getElementById('btn-autoscroll');
+    let autoScrollFrame = null;
+    let isAutoScrolling = false;
+    const scrollSpeed = 0.7; // Kecepatan scroll (semakin besar semakin cepat)
+
+    function updateAutoScrollIcon() {
+      if (!btnAutoScroll) return;
+      if (isAutoScrolling) {
+        btnAutoScroll.innerHTML = '<i data-lucide="pause" class="w-5 h-5"></i>';
+        btnAutoScroll.classList.add('bg-sage', 'text-white', 'border-gold-light/70');
+        btnAutoScroll.classList.remove('bg-white', 'text-sage-dark', 'border-sage/40');
+      } else {
+        btnAutoScroll.innerHTML = '<i data-lucide="chevrons-down" class="w-6 h-6"></i>';
+        btnAutoScroll.classList.remove('bg-sage', 'text-white', 'border-gold-light/70');
+        btnAutoScroll.classList.add('bg-white', 'text-sage-dark', 'border-sage/40');
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function autoScrollStep() {
+      if (!isAutoScrolling) return;
+      window.scrollBy(0, scrollSpeed);
+
+      // Berhenti otomatis jika sudah mencapai paling bawah halaman
+      const reachedBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (reachedBottom) {
+        stopAutoScroll();
+        return;
+      }
+      autoScrollFrame = requestAnimationFrame(autoScrollStep);
+    }
+
+    function startAutoScroll() {
+      if (isAutoScrolling) return;
+      isAutoScrolling = true;
+      updateAutoScrollIcon();
+      autoScrollFrame = requestAnimationFrame(autoScrollStep);
+    }
+
+    function stopAutoScroll() {
+      if (!isAutoScrolling) return;
+      isAutoScrolling = false;
+      if (autoScrollFrame) {
+        cancelAnimationFrame(autoScrollFrame);
+        autoScrollFrame = null;
+      }
+      updateAutoScrollIcon();
+    }
+
+    if (btnAutoScroll) {
+      btnAutoScroll.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isAutoScrolling) {
+          stopAutoScroll();
+        } else {
+          startAutoScroll();
+        }
+      });
+    }
+
+    // Jeda otomatis saat pengguna berinteraksi (scroll manual / sentuh layar)
+    ['wheel', 'touchstart'].forEach((evt) => {
+      window.addEventListener(evt, () => {
+        if (isAutoScrolling) stopAutoScroll();
+      }, { passive: true });
     });
 
     btnMusic.addEventListener('click', () => toggleMusic());
