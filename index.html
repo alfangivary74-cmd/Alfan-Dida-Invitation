@@ -705,15 +705,12 @@
       setTimeout(handleReveal, 300);
       // Mulai auto-scroll lembut setelah animasi buka sampul selesai
       setTimeout(() => startAutoScroll(), 1200);
-    });
-
-    btnMusic.addEventListener('click', () => toggleMusic());
-
-    // 2b. Fitur Auto-Scroll Lembut
+    // 2b. Fitur Auto-Scroll Lembut (Kompatibel dengan semua HP & desktop)
     const btnAutoScroll = document.getElementById('btn-autoscroll');
     let autoScrollFrame = null;
     let isAutoScrolling = false;
-    const scrollSpeed = 0.7; // Kecepatan scroll (semakin besar semakin cepat)
+    let scrollPos = 0; // Akumulator desimal agar tidak dibulatkan ke 0 di HP
+    const scrollSpeed = 0.8; // Kecepatan scroll (semakin besar semakin cepat)
 
     function updateAutoScrollIcon() {
       if (!btnAutoScroll) return;
@@ -731,7 +728,9 @@
 
     function autoScrollStep() {
       if (!isAutoScrolling) return;
-      window.scrollBy(0, scrollSpeed);
+      scrollPos += scrollSpeed;
+      // Gunakan behavior: 'instant' agar tidak bentrok dengan scroll-smooth di HP
+      window.scrollTo({ top: scrollPos, behavior: 'instant' });
 
       // Berhenti otomatis jika sudah mencapai paling bawah halaman
       const reachedBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -744,6 +743,7 @@
 
     function startAutoScroll() {
       if (isAutoScrolling) return;
+      scrollPos = window.scrollY;
       isAutoScrolling = true;
       updateAutoScrollIcon();
       autoScrollFrame = requestAnimationFrame(autoScrollStep);
