@@ -698,39 +698,13 @@
 
     btnOpen.addEventListener('click', () => {
       coverOverlay.classList.add('is-open');
-      localStorage.setItem('undangan_opened', 'true');
+      // Pastikan selalu mulai dari paling atas saat Buka Undangan diklik
+      window.scrollTo({ top: 0, behavior: 'auto' });
       toggleMusic(true);
       // Trigger reveal untuk elemen di layar awal
       setTimeout(handleReveal, 300);
       // Mulai auto-scroll lembut setelah animasi buka sampul selesai
       setTimeout(() => startAutoScroll(), 1200);
-    });
-
-    // Simpan posisi scroll terakhir secara berkala ke localStorage
-    let saveScrollTimer = null;
-    window.addEventListener('scroll', () => {
-      if (coverOverlay.classList.contains('is-open')) {
-        clearTimeout(saveScrollTimer);
-        saveScrollTimer = setTimeout(() => {
-          localStorage.setItem('undangan_scroll_y', String(window.scrollY));
-        }, 150);
-      }
-    }, { passive: true });
-
-    // Pulihkan posisi terakhir jika undangan dibuka kembali
-    window.addEventListener('load', () => {
-      const hasOpened = localStorage.getItem('undangan_opened') === 'true';
-      const savedScrollY = parseInt(localStorage.getItem('undangan_scroll_y') || '0', 10);
-
-      if (hasOpened) {
-        coverOverlay.classList.add('is-open');
-        setTimeout(() => {
-          if (savedScrollY > 0) {
-            window.scrollTo({ top: savedScrollY, behavior: 'auto' });
-          }
-          handleReveal();
-        }, 100);
-      }
     });
 
     btnMusic.addEventListener('click', () => toggleMusic());
